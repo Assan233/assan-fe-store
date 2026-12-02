@@ -318,8 +318,33 @@
   const mobile = matchMedia("(hover: none) and (pointer: coarse)");
   let scheduled = false;
 
+  // Delegate to the upstream minimize action, including its fullscreen cleanup.
+  const mountClose = () => {
+    document.querySelectorAll('[data-now-playing-shell="true"]').forEach((shell) => {
+      if (shell.querySelector('.assan-player-close')) return;
+      const original = shell.querySelector('[data-now-playing-corner-control="top-left"] button');
+      if (!original) return;
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'assan-player-close';
+      close.textContent = '↓ 收起播控';
+      close.setAttribute('aria-label', '关闭播控页，返回音乐库');
+      close.addEventListener('click', () => {
+        shell.querySelector('[data-now-playing-corner-control="top-left"] button')?.click();
+      });
+      shell.append(close);
+    });
+  };
+
+  const placeZone = () => {
+    const layout = document.querySelector('[data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"]');
+    const parent = layout || document.body;
+    if (zone && zone.parentElement !== parent) parent.append(zone);
+  };
+
   const mount = () => {
     scheduled = false;
+    mountClose();
     const ready =
       mobile.matches &&
       location.pathname !== "/music/login" &&
@@ -332,7 +357,11 @@
       zone = undefined;
       return;
     }
-    if (zone?.isConnected || !document.body) return;
+    if (zone?.isConnected) {
+      placeZone();
+      return;
+    }
+    if (!document.body) return;
 
     zone = document.createElement("div");
     zone.className = "assan-gesture-zone";
@@ -345,7 +374,7 @@
     const icon = (content) =>
       `<svg class="assan-gesture-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${content}</svg>`;
     zone.innerHTML =
-      '<span class="assan-gesture-heading" aria-hidden="true">播放控制</span>' +
+      '<span class="assan-gesture-heading" aria-hidden="true"><small>TOUCH & PLAY</small>音乐，随手而动<svg viewBox="0 0 160 60" class="assan-gesture-art" fill="none"><path d="M8 48Q36 6 66 48T150 48" stroke="#287bea" stroke-width="8"/><circle cx="116" cy="23" r="18" fill="#f8ee78"/><path d="M37 48V13h24v35" stroke="#18211c" stroke-width="3"/><path d="M78 40v-9m10 16V20m10 20v-9" stroke="#148450" stroke-width="5" stroke-linecap="round"/></svg></span>' +
       `<span class="assan-gesture-item" data-action="previous" aria-hidden="true">${icon('<path d="M32 46V19m-12 12 12-12 12 12"/>')}<strong>上一首</strong><small>上划</small></span>` +
       `<span class="assan-gesture-item" data-action="delete" aria-hidden="true">${icon('<path d="M46 32H18m12-12L18 32l12 12"/>')}<strong>删除</strong><small>左划</small></span>` +
       '<span class="assan-gesture-disc" aria-hidden="true"><span class="assan-gesture-disc-content"><span class="assan-gesture-disc-symbol">♫</span><span class="assan-gesture-disc-label">播放</span><small>双击</small></span></span>' +
@@ -458,7 +487,7 @@
         void activate(action);
       }
     });
-    document.body.append(zone);
+    placeZone();
   };
 
   const scheduleMount = () => {

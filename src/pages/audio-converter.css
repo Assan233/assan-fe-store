@@ -1,4 +1,4 @@
-.audio-converter { max-width: 1000px; margin: 0 auto; }
+.audio-converter { width: 100%; }
 .audio-steps { display: flex; flex-wrap: wrap; gap: 16px 28px; list-style: none; padding: 0; margin: 28px 0; font-size: 14px; }
 .audio-steps li { display: flex; align-items: center; gap: 10px; }
 .audio-steps span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green-wash); color: var(--green); font-weight: 700; }

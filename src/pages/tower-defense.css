@@ -1,4 +1,4 @@
-.td-page { --td-panel: #302620; --td-border: #755943; --td-muted: #dbc8ae; width: min(100%, 1600px); margin-inline: auto; padding-bottom: 44px; color: #fff1d9; }
+.td-page { --td-panel: #302620; --td-border: #755943; --td-muted: #dbc8ae; width: 100%; margin-inline: auto; padding-bottom: 44px; color: #fff1d9; }
 .td-page:fullscreen { width: 100%; max-width: none; height: 100dvh; padding: 12px; overflow: auto; background: #191513; }
 .td-page:fullscreen .td-back, .td-page:fullscreen .page-masthead p, .td-page:fullscreen .page-masthead-art { display: none; }
 .td-page:fullscreen .page-masthead { min-height: 0; padding: 10px 20px; }

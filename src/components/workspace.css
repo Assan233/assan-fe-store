@@ -45,7 +45,7 @@
 .auth-privacy { margin-top: 16px; }
 .auth-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 10px; color: #26322a; }
 .loading-screen { display: grid; min-height: 100dvh; place-content: center; justify-items: center; gap: 14px; padding: 24px; background: var(--canvas); text-align: center; }
-.account-page { max-width: 920px; margin-inline: auto; }
+.account-page { width: 100%; }
 .account-card + .account-card { margin-top: 14px; }
 .account-icon { display: grid; width: 45px; height: 45px; flex: none; place-items: center; border-radius: 50%; background: var(--green-wash); color: var(--green); }
 .account-identity > div:nth-child(2) { display: grid; min-width: 0; overflow-wrap: anywhere; }

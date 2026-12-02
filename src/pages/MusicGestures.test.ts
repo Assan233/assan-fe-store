@@ -7,6 +7,30 @@ import { afterEach, expect, it, vi } from 'vitest'
 const script = readFileSync(resolve(process.cwd(), 'public/music-gestures.js'), 'utf8')
 let page: JSDOM | undefined
 
+it('在中间布局挂载手势区，常驻关闭按钮代理上游收起动作且不重复挂载', async () => {
+  page = new JSDOM(`<!doctype html><body><section data-now-playing-shell="true" data-now-playing-presentation="player">
+    <div style="--music-player-now-playing-player-gap: 24px"><div class="flex h-14 w-full items-center justify-between"><button>其他</button><button>上一首</button><button>播放</button><button>下一首</button></div><div>歌词</div></div>
+    <div inert aria-hidden="true"><div data-now-playing-corner-control="top-left"><button>收起</button></div></div>
+  </section></body>`, { url: 'https://example.test/music/', runScripts: 'dangerously' })
+  const { window } = page
+  Object.defineProperty(window, 'matchMedia', { value: () => ({ matches: true, addEventListener: () => {} }) })
+  Object.defineProperty(window, 'requestAnimationFrame', { value: (callback: FrameRequestCallback) => window.setTimeout(callback, 0) })
+  const original = window.document.querySelector('[data-now-playing-corner-control] button')!
+  const close = vi.fn(() => window.document.querySelector('section')?.remove())
+  original.addEventListener('click', close)
+  window.eval(script)
+  await new Promise(resolve => window.setTimeout(resolve, 30))
+  expect(window.document.querySelector('.assan-gesture-zone')?.parentElement?.getAttribute('style')).toContain('--music-player-now-playing-player-gap')
+  expect(window.document.querySelectorAll('.assan-player-close')).toHaveLength(1)
+  const button = window.document.querySelector<HTMLButtonElement>('.assan-player-close')!
+  expect(button.closest('[inert]')).toBeNull()
+  button.click()
+  await new Promise(resolve => window.setTimeout(resolve, 20))
+  expect(close).toHaveBeenCalledTimes(1)
+  expect(window.document.querySelector('.assan-player-close')).toBeNull()
+  expect(window.document.querySelector('.assan-gesture-zone')).toBeNull()
+})
+
 afterEach(() => { page?.window.close(); page = undefined; vi.restoreAllMocks() })
 
 function touch(zone: Element, x1: number, y1: number, x2: number, y2: number) {

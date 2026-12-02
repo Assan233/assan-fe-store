@@ -1,4 +1,4 @@
-.atmosphere-page { max-width: 880px; margin: 0 auto; color: var(--ink); }
+.atmosphere-page { width: 100%; color: var(--ink); }
 .atmosphere-hero { padding: clamp(16px, 3vw, 28px); border-radius: var(--radius); background: #172719; color: white; }
 .atmosphere-player { display: flex; align-items: center; gap: 12px; }
 .atmosphere-play { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border-radius: 50%; background: #1467d6; color: white; cursor: pointer; }

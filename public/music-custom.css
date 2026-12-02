@@ -1,12 +1,128 @@
-/* Player styles served inside the proxied music document. */
+/* 飞牛 v11615：通过代理注入。优先覆盖语义变量，不依赖构建哈希或 DOM 层级。
+ * 上游当前强制 dark 属性，因此在根节点和 body 上定义浅色变量，而不修改其主题状态。
+ * !important 用于抵御按需加载的上游主题样式。 */
+:root, body {
+  color-scheme: light !important;
+  --semi-color-bg-0: #f2f3f0 !important;
+  --semi-color-bg-1: #fff !important;
+  --semi-color-bg-2: #fff !important;
+  --semi-color-bg-3: #f7f8f4 !important;
+  --semi-color-bg-4: #eaf3e9 !important;
+  --semi-color-text-0: #18211c !important;
+  --semi-color-text-1: #35483d !important;
+  --semi-color-text-2: #607064 !important;
+  --semi-color-text-3: #727d74 !important;
+  --semi-color-primary: #167247 !important;
+  --semi-color-primary-hover: #105c38 !important;
+  --semi-color-primary-active: #0b492c !important;
+  --semi-color-primary-disabled: #a8c4b1 !important;
+  --semi-color-primary-light-default: #e5f7e9 !important;
+  --semi-color-primary-light-hover: #cff1d8 !important;
+  --semi-color-primary-light-active: #87efa9 !important;
+  --semi-color-link: #176dcc !important;
+  --semi-color-link-hover: #1058a8 !important;
+  --semi-color-highlight: #18211c !important;
+  --semi-color-highlight-bg: #f8ee78 !important;
+  --semi-color-border: #dce3d9 !important;
+  --semi-color-divider-0: #d5ded3 !important;
+  --semi-color-divider-1: #e1e7de !important;
+  --semi-color-divider-2: #ecf0e9 !important;
+  --semi-color-fill-0: #edf2e9 !important;
+  --semi-color-fill-1: #e1ecde !important;
+  --semi-color-fill-2: #d4e5d3 !important;
+  --semi-color-tertiary: #edf2e9 !important;
+  --semi-color-tertiary-hover: #e1ecde !important;
+  --semi-color-tertiary-active: #d4e5d3 !important;
+  --semi-color-input-default: #f3f5ef !important;
+  --semi-color-input-hover: #edf2e9 !important;
+  --semi-color-input-active: #fff !important;
+  --semi-color-input-activeborder: #167247 !important;
+  --semi-color-focus-border: #287bea !important;
+  --semi-color-disabled-text: #7b857d !important;
+  --semi-color-disabled-bg: #e9ede6 !important;
+  --semi-color-input-disabled: #e9ede6 !important;
+  --semi-color-sidebar-bg: #87efa9 !important;
+  --semi-color-sidebar-border: #74d993 !important;
+  --semi-color-nav-bg: transparent !important;
+  --semi-color-nav-hover: #ffffff80 !important;
+  --semi-color-nav-active: #fff !important;
+  --semi-color-card-bg-default: #fff !important;
+  --semi-color-card-bg-hover: #f4faee !important;
+  --semi-color-card-bg-active: #e5f7e9 !important;
+  --semi-color-pop-bg: #fff !important;
+  --semi-color-modal-bg: #fff !important;
+  --semi-color-pop-border: #dce3d9 !important;
+  --semi-color-modal-border: #dce3d9 !important;
+  --semi-color-Floating-bg: #fff !important;
+  --semi-color-Floating-border: #dce3d9 !important;
+  --semi-color-overlay-bg: #18211c66 !important;
+  --semi-color-pop-mask: #18211c66 !important;
+  --semi-color-tag: #e5f7e9 !important;
+  --semi-color-tag-hover: #cff1d8 !important;
+  --semi-color-tag-active: #87efa9 !important;
+  --semi-color-switch-bg-on: #167247 !important;
+  --semi-color-switch-bg-off: #c9d3c6 !important;
+  --semi-color-progress-bar-bg: #dde6d9 !important;
+  --semi-color-progress-bar-buffer: #bfd6c2 !important;
+  --semi-color-progress-bar-played: #167247 !important;
+}
+
+html, body, :root[data-boot-background] body, .boot-loading {
+  background: #f2f3f0 !important;
+  color: #18211c;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.music-app-layout {
+  --music-layout-background: linear-gradient(#f2f3f0, #f2f3f0) !important;
+  --music-settings-background: linear-gradient(#fff, #f7f8f4) !important;
+  --music-layout-overlay: linear-gradient(#ffffffb3, #f2f3f0) !important;
+  --music-recent-background: linear-gradient(135deg, #167247, #225a3a) !important;
+  --music-likes-background: linear-gradient(135deg, #925825, #704319) !important;
+  --music-queue-backdrop-filter: none !important;
+}
+[data-liquid-glass="sidebar"] {
+  background: #87efa9 !important;
+  border-color: #74d993 !important;
+  border-radius: 24px !important;
+}
+[data-liquid-glass="sidebar"]::before { background: none !important; }
+[data-liquid-glass="player"], [data-liquid-glass="controls"],
+[data-liquid-glass="search"] {
+  background: #fff !important;
+  border: 1px solid #dce3d9 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 24px #18211c0a !important;
+  backdrop-filter: none !important;
+}
+.semi-card { border-radius: 24px !important; border-color: #e1e7de !important; }
+.semi-modal-content, .semi-sidesheet-inner { border-radius: 24px !important; }
+.semi-dropdown-menu, .semi-popover-wrapper { border-radius: 16px !important; }
+.semi-input-wrapper, .semi-select { border-radius: 14px !important; }
+.semi-button { border-radius: 999px !important; }
+.semi-button-primary:not(.semi-button-borderless):not(.semi-button-light) {
+  background: #18211c !important;
+  color: #fff !important;
+}
+.semi-button:disabled { opacity: .5; }
+.semi-table-row:hover > .semi-table-row-cell { background: #f0f8eb !important; }
+.music-player-now-playing-ambient-base {
+  background: linear-gradient(135deg, #e5f7e9, #fffbea) !important;
+  opacity: 1 !important;
+}
+.music-player-now-playing-drift-orb { opacity: .08 !important; }
+@media (max-width: 760px) {
+  [data-liquid-glass="sidebar"] { background: #f8ee78 !important; border-color: #e5da63 !important; }
+}
+
+/* 触控面板沿用播放器的交互尺寸，仅统一视觉。 */
 html,
 body {
   min-height: 100%;
 }
 body {
-  --assan-music-deep: #17221b;
-  --assan-music-surface: #243e30;
-  --assan-music-highlight: #166a46;
+  --assan-music-deep: #18211c;
+  --assan-music-surface: #fff;
+  --assan-music-highlight: #87efa9;
 }
 
 /* 手势操作渲染 */
@@ -24,13 +140,13 @@ body {
   justify-items: center;
   gap: 0;
   padding: clamp(12px, 1vw, 28px) clamp(5px, 1vw, 28px);
-  border: 1px solid rgba(255, 255, 255, .28);
+  border: 1px solid #74d993;
   border-radius: 22px;
-  background: var(--assan-music-deep);
-  box-shadow: 0 12px 30px #101d1561;
+  background: var(--assan-music-highlight);
+  box-shadow: 0 12px 30px #18211c12;
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
-  color: #f7f8fa;
+  color: var(--assan-music-deep);
   text-align: center;
   touch-action: none;
   user-select: none;
@@ -43,14 +159,14 @@ body {
   grid-column: 1 / -1;
   justify-self: center;
   padding: 0 0 clamp(10px, 1vw, 26px);
-  color: rgba(255, 255, 255, .84);
+  color: #35483d;
   font-size: clamp(11px, .9vw, 26px);
   font-weight: 500;
   letter-spacing: .04em;
   white-space: nowrap;
 }
 .assan-gesture-zone:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid #287bea;
   outline-offset: 3px;
 }
 .assan-remote-toast {
@@ -67,21 +183,21 @@ body {
   padding: 18px 24px;
   border: 2px solid rgba(255, 255, 255, .85);
   border-radius: 24px;
-  background: linear-gradient(135deg, var(--assan-music-surface), var(--assan-music-deep));
-  box-shadow: 0 20px 60px rgba(22, 4, 59, .6), 0 0 32px rgba(118, 56, 197, .42);
-  color: #fff;
+  background: var(--assan-music-surface);
+  box-shadow: 0 12px 40px #18211c26;
+  color: var(--assan-music-deep);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 18px) scale(.92);
   transition: opacity .22s ease, transform .22s ease;
 }
 .assan-remote-toast[data-action="delete"] {
-  background: linear-gradient(135deg, var(--assan-music-highlight), var(--assan-music-deep));
-  box-shadow: 0 20px 60px rgba(22, 4, 59, .6), 0 0 32px rgba(155, 63, 182, .52);
+  background: #fff5cf;
 }
 .assan-remote-toast[data-action="delete-error"] {
   border-color: #ffe1e1;
-  background: linear-gradient(135deg, #8e315f, var(--assan-music-deep));
+  background: #fff0ed;
+  color: #9b302b;
 }
 .assan-toast-symbol {
   display: grid;
@@ -90,7 +206,7 @@ body {
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, .18);
+  background: #e5f7e9;
   font-size: 36px;
   line-height: 1;
 }
@@ -101,7 +217,7 @@ body {
   gap: 4px;
 }
 .assan-toast-copy small {
-  color: #cde6d5;
+  color: #607064;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: .12em;
@@ -128,9 +244,9 @@ body {
   padding: 16px 20px;
   border: 2px solid rgba(255, 255, 255, .85);
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--assan-music-highlight), var(--assan-music-deep));
-  box-shadow: 0 20px 60px rgba(22, 4, 59, .6);
-  color: #fff;
+  background: #fffbea;
+  box-shadow: 0 12px 40px #18211c26;
+  color: var(--assan-music-deep);
   cursor: pointer;
   transform: translateX(-50%);
 }
@@ -150,7 +266,7 @@ body {
   touch-action: manipulation;
 }
 .assan-delete-cancel:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid #287bea;
   outline-offset: 3px;
 }
 .assan-delete-message {
@@ -216,7 +332,7 @@ body {
 }
 .assan-gesture-disc-symbol { font-size: clamp(22px, 1.9vw, 52px); line-height: 1; }
 .assan-gesture-disc-label { font-size: clamp(11px, 1.2vw, 32px); font-weight: 600; line-height: 1.2; }
-.assan-gesture-disc small { color: rgba(255, 255, 255, .64); font-size: clamp(10px, .75vw, 20px); line-height: 1.2; }
+.assan-gesture-disc small { color: #35483d; font-size: clamp(10px, .75vw, 20px); line-height: 1.2; }
 @keyframes assan-glass-flow {
   from { background-position: 0% 0%; }
   to { background-position: 100% 100%; }
@@ -226,15 +342,15 @@ body {
   width: clamp(20px, 2vw, 54px);
   height: clamp(20px, 2vw, 54px);
   flex: none;
-  color: rgba(255, 255, 255, .92);
+  color: #18211c;
 }
 .assan-gesture-item small {
-  color: rgba(255, 255, 255, .64);
+  color: #35483d;
   font-size: clamp(10px, .75vw, 20px);
   line-height: 1.2;
 }
 .assan-gesture-item strong {
-  color: #fff;
+  color: #18211c;
   font-size: clamp(11px, 1.2vw, 32px);
   font-weight: 600;
   line-height: 1.2;
@@ -247,23 +363,60 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid #87efa9;
+  outline: 3px solid #287bea;
   outline-offset: 3px;
 }
 
 /* 车机横屏：对播放器文字和已知控制栏做适度放大，不对整块工具栏缩放，避免遮挡。 */
 @media (min-width: 1800px) and (min-height: 800px) {
-  [class~="text-[10px]"] { font-size: 18px !important; }
-  [class~="text-[11px]"] { font-size: 19.8px !important; }
-  [class~="text-[12px]"] { font-size: 21.6px !important; }
-  [class~="text-[13px]"] { font-size: 23.4px !important; }
-  [class~="text-[14px]"] { font-size: 25.2px !important; }
-  [class~="text-[15px]"] { font-size: 27px !important; }
-  [class~="text-[16px]"] { font-size: 28.8px !important; }
-  [class~="text-[17px]"] { font-size: 30.6px !important; }
-  [class~="text-[18px]"] { font-size: 32.4px !important; }
-  [class~="text-[19px]"] { font-size: 34.2px !important; }
-  [class~="text-[20px]"] { font-size: 36px !important; }
+  /* v11615 的播控容器在内联样式中声明这些变量。仅适配播控模式，
+   * 不改变影院模式或歌词虚拟列表行高，避免滚动定位偏移。 */
+  [data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"] {
+    --music-player-now-playing-player-cover-size: clamp(280px, min(22vw, calc(100dvh - 440px)), 520px) !important;
+    --music-player-now-playing-player-left-width: calc(var(--music-player-now-playing-player-cover-size) + 16px) !important;
+    --music-player-now-playing-player-right-width: 100% !important;
+    --music-player-now-playing-player-lyrics-height: min(760px, calc(100dvh - 220px)) !important;
+    --music-player-now-playing-player-gap: clamp(48px, 4vw, 104px) !important;
+    display: grid !important;
+    grid-template-columns: var(--music-player-now-playing-player-left-width) minmax(0, 1fr);
+    max-width: 1920px !important;
+    padding: 24px 48px 40px;
+    box-sizing: border-box;
+  }
+  [data-now-playing-presentation="player"] .music--now-playing-title-marquee {
+    color: #18211c !important;
+    font-size: 36px !important;
+    line-height: 1.3 !important;
+  }
+  [data-now-playing-presentation="player"] .music--now-playing-metadata {
+    color: #607064 !important;
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+  }
+  [data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"] > div {
+    min-width: 0;
+  }
+  [data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"] > div:nth-child(2) {
+    padding: 24px;
+    border: 1px solid #dce3d9;
+    border-radius: 32px;
+    background: linear-gradient(145deg, #e8f7ef 0%, #f4f8ff 52%, #fff5d5 100%);
+  }
+  [data-now-playing-presentation="player"] .flex.h-14.w-full.items-center.justify-between {
+    min-height: 88px;
+    gap: 12px;
+  }
+  [data-now-playing-presentation="player"] .flex.h-14.w-full.items-center.justify-between button {
+    min-width: 72px;
+    min-height: 72px;
+    color: #18211c !important;
+  }
+  [data-now-playing-presentation="player"] .flex.h-14.w-full.items-center.justify-between button:nth-of-type(3) {
+    background: #87efa9;
+    border-radius: 50%;
+    min-width: 88px;
+    min-height: 88px;
+  }
 
   .assan-gesture-zone {
     top: 5.5dvh;
@@ -310,9 +463,150 @@ body {
   .assan-delete-cancel { min-width: 156px; min-height: 96px; font-size: 28px; }
   .assan-delete-message { font-size: 24px; }
   .assan-delete-countdown { font-size: 38px; }
-  .flex.h-14.w-full.items-center.justify-between { min-height: 80px; }
-  .flex.h-14.w-full.items-center.justify-between button:nth-of-type(n + 2):nth-of-type(-n + 4) {
-    min-width: 72px;
-    min-height: 72px;
+}
+
+/* Always reachable, outside the upstream auto-hiding/inert corner toolbar. */
+.assan-player-close {
+  position: absolute;
+  z-index: 120;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #bfd3c3;
+  border-radius: 999px;
+  background: #fff;
+  color: #18211c;
+  box-shadow: 0 4px 16px #18211c12;
+  font: 600 16px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+[data-now-playing-shell]:has(.assan-player-close) [data-now-playing-corner-control="top-left"] { visibility: hidden; }
+.assan-gesture-zone {
+  background: radial-gradient(ellipse at 100% 0, #e1f6e9, transparent 65%), linear-gradient(160deg, #fcfdf9, #f3f7ee);
+  border: 1px solid #cfdfd2;
+  box-shadow: inset 0 1px 0 #fff, 0 12px 32px #18211c08;
+  gap: 10px;
+}
+.assan-gesture-heading { white-space: normal; font-weight: 700; color: #18211c; padding-bottom: 8px; }
+.assan-gesture-heading > small { display: block; font-size: 11px; letter-spacing: .2em; margin-bottom: 10px; color: #487252; }
+.assan-gesture-art { display: block; width: min(140px, 80%); height: 48px; margin: 8px auto 0; }
+.assan-gesture-item {
+  background: #ffffffd9;
+  border: 1px solid #dde7de;
+  border-radius: 24px;
+  box-shadow: 0 3px 0 #d9e3da66;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.assan-gesture-item[data-action="previous"],
+.assan-gesture-item[data-action="next"] { flex-direction: row; column-gap: clamp(10px, 1vw, 24px); }
+.assan-gesture-item[data-action="delete"] .assan-gesture-icon { color: #b95643; }
+.assan-gesture-item[data-action="like"] .assan-gesture-icon { color: #138451; }
+.assan-gesture-item small { color: #617267; }
+.assan-gesture-item-preview {
+  background: #f8ee78 !important;
+  border-color: #c6ac30;
+  box-shadow: inset 0 0 0 2px #c6ac30, 0 4px 14px #b69c2420;
+  color: #18211c;
+}
+.assan-gesture-disc-content {
+  box-sizing: border-box;
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  max-height: 100%;
+  background: radial-gradient(circle at 35% 25%, #4498ff, #226cd6 80%);
+  color: #fff;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #bad5f7, 0 10px 24px #287bea26;
+}
+.assan-gesture-disc small { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  .assan-gesture-item { transition: none; }
+}
+
+/* The gesture panel participates in layout rather than covering the cover art. */
+@media (min-width: 1100px) {
+  [data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"]:has(> .assan-gesture-zone) {
+    --music-player-now-playing-player-cover-size: clamp(240px, 19vw, 460px) !important;
+    --music-player-now-playing-player-left-width: 100% !important;
+    --music-player-now-playing-player-right-width: 100% !important;
+    --music-player-now-playing-player-lyrics-height: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 1.2fr) minmax(0, .9fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: clamp(24px, 2.5vw, 64px) !important;
+    width: 100% !important;
+    max-width: 2440px !important;
+    height: 100% !important;
+    min-height: 0;
+    padding: 16px clamp(24px, 3vw, 72px) 24px;
+    box-sizing: border-box;
+    align-items: stretch;
   }
+  [data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"]:has(> .assan-gesture-zone) > div:first-child {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    height: 100% !important;
+    box-sizing: border-box;
+  }
+  [data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"]:has(> .assan-gesture-zone) > div:nth-child(2) {
+    grid-area: 1 / 3;
+    min-width: 0;
+    min-height: 0;
+    height: var(--music-player-now-playing-player-lyrics-height) !important;
+    box-sizing: border-box;
+    border: 1px solid #dce3d9;
+    border-radius: 32px;
+    background: linear-gradient(145deg, #e8f7ef 0%, #f4f8ff 52%, #fff5d5 100%);
+  }
+  [data-now-playing-presentation="player"] .assan-gesture-zone {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 2;
+    width: 100%;
+    height: var(--music-player-now-playing-player-lyrics-height);
+    min-height: 0;
+    padding: clamp(16px, 1.5vw, 36px);
+    gap: 12px;
+    z-index: 1;
+    border-radius: 36px;
+  }
+}
+@media (min-width: 1800px) and (min-height: 800px) {
+  .assan-player-close { font-size: 20px; min-height: 52px; padding-inline: 28px; }
+  .assan-gesture-heading { font-size: 28px; letter-spacing: .02em; }
+  .assan-gesture-heading > small { font-size: 14px; }
+  .assan-gesture-art { width: 170px; height: 60px; }
+  [data-now-playing-presentation="player"] .music--now-playing-title-marquee { font-size: clamp(32px, 1.5vw, 42px) !important; }
+  [data-now-playing-presentation="player"] .music--now-playing-metadata { font-size: 22px !important; }
+  /* Keep virtualized lyric row heights intact; only enlarge bounded text. */
+  [data-now-playing-presentation="player"] .assan-gesture-item strong { font-size: 26px; }
+}
+@media (max-width: 1099px) {
+  [data-now-playing-presentation="player"]:has(.assan-gesture-zone) > .absolute.inset-0.flex { overflow-y: auto; padding-bottom: 24px; }
+  [data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"]:has(> .assan-gesture-zone) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: min-content;
+    gap: 24px !important;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+  [data-now-playing-presentation="player"] .assan-gesture-zone {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 560px;
+    height: 440px;
+    flex-shrink: 0;
+    order: 1;
+    padding: 20px;
+    z-index: 1;
+  }
+  [data-now-playing-presentation="player"] [style*="--music-player-now-playing-player-gap:"] > div:nth-child(2) { order: 2; }
+  [data-now-playing-presentation="player"] .assan-gesture-heading { font-size: 20px; }
+  [data-now-playing-presentation="player"] .assan-gesture-item strong { font-size: 18px; }
 }

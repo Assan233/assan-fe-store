@@ -1,4 +1,4 @@
-.users-page { max-width: 1000px; margin: auto; }
+.users-page { width: 100%; }
 .users-page h2 { margin-bottom: 16px; font: 750 1.4rem var(--display); }
 .users-page p { overflow-wrap: anywhere; }
 .users-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(14px, 3vw, 28px); margin: 18px 0; box-shadow: var(--shadow); }
