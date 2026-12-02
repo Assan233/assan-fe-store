@@ -1,0 +1,147 @@
+src/assets/illustrations/label.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/components/PageMasthead.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 1-21
+src/assets/illustrations/download.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/blocks.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/pages/AudioConverterPage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 8,118
+src/features/nas/nas.css
+  s_29d1df184fdaa3::t_bc3599543e6c09 2-4,10,32,35-36
+src/pages/MusicPage.tsx
+  s_29d1df184fdaa3::t_b82073c95bfad8 3-5,78,81,87,92,94
+src/assets/illustrations/paper-plane.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/pages/atmosphere.css
+  s_29d1df184fdaa3::t_b82073c95bfad8 2-5,23-26,29,41,50-51
+src/assets/illustrations/sunrise.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/pebbles.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/pages/AtmospherePage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 6-7,91-92,101,106
+src/pages/VideoDownloaderPage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 5,76
+src/pages/HomePage.tsx
+  s_29d1df184fdaa3::t_b99b3e6ef33e6f 56,69
+  s_29d1df184fdaa3::t_b02fdc41dbc1af 7,26
+  s_29d1df184fdaa3::t_59f5ba699b5f18 3-4,13-16,18-20,23-25,40-42,44-45,47,50-53,57-58,60,64,66
+src/assets/illustrations/coral.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/kite.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/leaves.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/features/auth/LoginPage.tsx
+  s_29d1df184fdaa3::t_b82073c95bfad8 7,53-54
+src/pages/tower-defense.css
+  s_29d1df184fdaa3::t_bc3599543e6c09 3-5,13-16,59-60,109
+index.html
+  s_29d1df184fdaa3::t_785d00befa332f 6-7
+src/assets/illustrations/clock.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/waveform.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/README.md
+  s_29d1df184fdaa3::t_e69a6d8b15de97 1-11
+src/pages/TextDiffPage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 5,16
+src/pages/TimestampPage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 5,17
+src/assets/illustrations/bloom.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/people.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/film.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/vinyl.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/pages/TowerDefensePage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 8,114,116
+src/assets/illustrations/key.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/styles.css
+  s_29d1df184fdaa3::t_c98b7b35d2ed96 2,5-6,9-11,13-23,25-28,30,33
+  s_29d1df184fdaa3::t_785d00befa332f 7-8
+src/assets/illustrations/arch.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/pages/AudioTitlePage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 5,10
+src/components/workspace.css
+  s_29d1df184fdaa3::t_c98b7b35d2ed96 1-91
+src/assets/illustrations/orbit.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/index.ts
+  s_29d1df184fdaa3::t_b02fdc41dbc1af 1-39
+src/assets/tool-shelf.svg
+  s_29d1df184fdaa3::t_2b3a70473d3f6e 1-26
+src/pages/audio-converter.css
+  s_29d1df184fdaa3::t_3e0de5819ac9cc 4,6-7,9,11-12,25
+src/assets/illustrations/terraces.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/fingerprint.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/rain.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/components/store.css
+  s_29d1df184fdaa3::t_b99b3e6ef33e6f 54,63,106-108,114
+  s_29d1df184fdaa3::t_2b3a70473d3f6e 1-53,55-62,64-103,105,109-113,115-132
+  s_29d1df184fdaa3::t_3e0de5819ac9cc 104
+src/assets/illustrations/clouds.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/scribble.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/lib/catalog.ts
+  s_29d1df184fdaa3::t_b02fdc41dbc1af 1-2,11,20,31,42,53,64,75,86,98,109,120
+src/components/Illustration.tsx
+  s_29d1df184fdaa3::t_b02fdc41dbc1af 1-6
+public/music-custom.css
+  s_29d1df184fdaa3::t_73a2f850b83742 7-9,29-30,104,144-145,170-171,250
+public/brand-mark.svg
+  s_29d1df184fdaa3::t_478342a525d733 1
+  s_29d1df184fdaa3::t_b2e8d650d93126 2-8
+src/components/AppShell.tsx
+  s_29d1df184fdaa3::t_59f5ba699b5f18 1-5,8-9,13,15,20-22,24,26-29,31-34,37,39-44,46
+src/assets/illustrations/ribbon.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/brackets.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/checker.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/assets/illustrations/compare.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/pages/users.css
+  s_29d1df184fdaa3::t_3e0de5819ac9cc 2-4,7,11
+src/assets/illustrations/desert.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/pages/UsersPage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 4,40
+src/pages/community-tools.css
+  s_29d1df184fdaa3::t_3e0de5819ac9cc 2,4,9,15
+src/assets/illustrations/constellation.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+src/features/account/AccountPage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 6,35
+src/pages/JsonFormatterPage.tsx
+  s_29d1df184fdaa3::t_4773e34866e85a 5,22
+src/assets/illustrations/bolt.svg
+  s_29d1df184fdaa3::t_1978f8860fbaea 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7ee1581cd657e3653103d1cf86d188bdb972f189",
+  "prompts": {},
+  "sessions": {
+    "s_29d1df184fdaa3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcb9cbb5effemkjnxe1enwiFaA",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "caorongsen <caorongsen@zuoyebang.com>"
+    }
+  }
+}
