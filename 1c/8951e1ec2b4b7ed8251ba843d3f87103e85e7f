@@ -1,0 +1,49 @@
+src/pages/users.css
+  s_29d1df184fdaa3::t_459cb41d7d3755 1
+README.md
+  s_29d1df184fdaa3::t_d5455f91a03074 64,68
+  s_29d1df184fdaa3::t_5087fb0bf02b5f 69
+src/components/workspace.css
+  s_29d1df184fdaa3::t_459cb41d7d3755 48
+src/pages/community-tools.css
+  s_29d1df184fdaa3::t_459cb41d7d3755 1
+src/pages/tower-defense.css
+  s_29d1df184fdaa3::t_459cb41d7d3755 1
+src/pages/MusicGestures.test.ts
+  s_29d1df184fdaa3::t_5160d192bad58a 10-33
+src/pages/audio-converter.css
+  s_29d1df184fdaa3::t_459cb41d7d3755 1
+src/pages/atmosphere.css
+  s_29d1df184fdaa3::t_459cb41d7d3755 1
+public/music-custom.css
+  s_29d1df184fdaa3::t_61f9c0c5f62a64 399
+  s_29d1df184fdaa3::t_d05753cbffb499 486-489,491-522,524-526,581
+  s_29d1df184fdaa3::t_5087fb0bf02b5f 375
+  s_29d1df184fdaa3::t_5254ba45be1fab 596
+  s_29d1df184fdaa3::t_1511b316e91412 534,537,541-542,545,547-553
+  s_29d1df184fdaa3::t_7603a394046925 466-485,490,523,527-533,535,538-540,543-544,546,564-568,571-580,582-595,597-607,609-611
+  s_29d1df184fdaa3::t_3fd124a304827a 1-117,123-125,143,145-146,149,162,186-188,195,199-200,209,220,247-249,335,345,348,353
+  s_29d1df184fdaa3::t_976ee1195f0b0b 372-374,376-398,400-402,404-419
+  s_29d1df184fdaa3::t_5a9c51366d59d8 403,536,554-563,569-570
+  s_29d1df184fdaa3::t_40abc11fe65389 169,269,366
+public/music-gestures.js
+  s_29d1df184fdaa3::t_61f9c0c5f62a64 321-344,347,360-364,377,490
+src/components/store.css
+  s_29d1df184fdaa3::t_459cb41d7d3755 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1c8951e1ec2b4b7ed8251ba843d3f87103e85e7f",
+  "prompts": {},
+  "sessions": {
+    "s_29d1df184fdaa3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcb9cbb5effemkjnxe1enwiFaA",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "caorongsen <caorongsen@zuoyebang.com>"
+    }
+  }
+}
