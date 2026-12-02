@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, type User } from '../lib/api'
 import './users.css'
+import { PageMasthead } from '../components/PageMasthead'
 
 /** Administrator-only account management; authorization is also enforced by the API. */
 export function UsersPage() {
@@ -36,7 +37,7 @@ export function UsersPage() {
   }
 
   return <section className="users-page" aria-labelledby="users-title">
-    <header><h1 id="users-title">用户管理</h1><p>账号保存在你的 NAS 中。子账号可以使用所有工具，只有管理员可以管理用户。</p></header>
+    <PageMasthead illustration="people" titleId="users-title" label="管理员工作台" title="用户管理" description="账号保存在你的 NAS 中。子账号可以使用所有工具，只有管理员可以管理用户。" />
     {error && <p className="form-error" role="alert">{error}</p>}
     {message && <p role="status">{message}</p>}
     <section className="users-panel" aria-labelledby="create-title">

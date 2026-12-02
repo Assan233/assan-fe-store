@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ApiError } from '../../lib/api'
 import { useAuth } from '../../app/useAuth'
 import { BrandMark } from '../../components/BrandMark'
+import { Illustration } from '../../components/Illustration'
 
 export function LoginPage({ initializing = false }: { initializing?: boolean }) {
   const { signIn, setup } = useAuth()
@@ -44,14 +45,13 @@ export function LoginPage({ initializing = false }: { initializing?: boolean }) 
 
   return (
     <main className="auth-page">
-      <div className="auth-backdrop" aria-hidden="true"><div /><div /><div /></div>
       <Link to="/" className="auth-brand"><BrandMark /><span>Assan <i>应用库</i></span></Link>
       <div className="auth-layout">
         <section className="auth-intro">
           <div className="auth-intro-kicker"><Sparkles size={14} /> YOUR PERSONAL TOOLKIT</div>
           <h1>把日常，<br /><span>整理得更轻松。</span></h1>
-          <p>常用的小工具、灵光一闪的点子，<br />在一个属于你的空间里慢慢生长。</p>
-          <div className="auth-decoration" aria-hidden="true"><span>✳</span><i /><i /><i /></div>
+          <Illustration id={initializing ? 'key' : 'paper-plane'} className="auth-art" />
+          <p>常用的小工具、灵光一闪的点子，在一个属于你的空间里慢慢生长。</p>
           <div className="auth-quote">“好的工具，让注意力回到重要的事。”</div>
         </section>
         <section className="auth-panel" aria-labelledby="auth-title">

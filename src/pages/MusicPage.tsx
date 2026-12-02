@@ -1,5 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api } from '../lib/api'
+import { Link } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
+import { Illustration } from '../components/Illustration'
 
 export default function MusicPage() {
   const [configured, setConfigured] = useState(false)
@@ -72,21 +75,22 @@ export default function MusicPage() {
   return <main className="music-page">
     <h1 className="sr-only">飞牛音乐</h1>
     <header className="music-toolbar">
+      <Link className="music-brand" to="/"><ArrowLeft size={17} />应用库 / 飞牛音乐</Link>
       <button type="button" aria-expanded={editing} aria-controls="music-settings" onClick={() => setEditing(value => !value)}>音乐账号设置</button>
     </header>
-    {error && <p className="music-error" role="alert">{error}</p>}
+    {error && <p className="music-error form-error" role="alert">{error}</p>}
     {editing && <section id="music-settings" className="music-settings" aria-label="音乐账号设置">
       <div className="music-settings-header"><h2>音乐账号设置</h2><button type="button" onClick={() => setEditing(false)} aria-label="关闭音乐账号设置">关闭</button></div>
       <form onSubmit={save}>
         <label htmlFor="music-username">飞牛音乐用户名<input id="music-username" autoComplete="username" value={username} maxLength={128} required onChange={event => setUsername(event.target.value)} /></label>
         <label htmlFor="music-password">飞牛音乐密码<input id="music-password" type="password" autoComplete="current-password" value={password} maxLength={512} required onChange={event => setPassword(event.target.value)} /></label>
-        <div className="music-settings-actions"><button disabled={busy} type="submit">保存并登录</button>
+        <div className="music-settings-actions"><button className="music-cta" disabled={busy} type="submit">保存并登录</button>
           {configured && <button disabled={busy} type="button" onClick={() => void forget()}>删除已保存的音乐账号</button>}</div>
       </form>
       <p>账号仅供你本人使用；密码加密存储在应用库后端。修改后播放器会重新登录。</p>
     </section>}
-    {loading ? <p className="music-message">正在检查音乐账号…</p> : configured
+    {loading ? <div className="music-stage"><p role="status">正在检查音乐账号…</p></div> : configured
       ? <iframe key={version} className="music-player" title="飞牛音乐播放器" src="/music/" onLoad={preparePlayer} allow="autoplay; fullscreen; picture-in-picture" />
-      : <div className="music-message"><p>先设置飞牛音乐账号，即可在此播放音乐。</p><button type="button" onClick={() => setEditing(true)}>设置音乐账号</button></div>}
+      : <div className="music-stage"><section className="music-message"><span className="page-kicker">音乐播放器</span><h2>你的唱片架</h2><p>先设置飞牛音乐账号，即可在此播放音乐。</p><button className="music-cta" type="button" onClick={() => setEditing(true)}>设置音乐账号</button><Illustration id="vinyl" /></section></div>}
   </main>
 }

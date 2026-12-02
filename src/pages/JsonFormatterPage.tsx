@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatJson } from '../lib/communityTools'
 import './community-tools.css'
+import { PageMasthead } from '../components/PageMasthead'
 
 /** Formats JSON locally, with validation feedback and a copyable result. */
 export default function JsonFormatterPage() {
@@ -18,7 +19,7 @@ export default function JsonFormatterPage() {
 
   return <div className="community-tool">
     <Link className="community-back" to="/">← 返回应用库</Link>
-    <header className="community-header"><span className="section-kicker">DEVELOPER TOOL</span><h1>JSON 格式化</h1><p>粘贴 JSON，实时校验并整理结构。内容只在当前浏览器中处理。</p></header>
+    <PageMasthead toolId="json-beautifier" label="开发工具" title="JSON 格式化" description="粘贴 JSON，实时校验并整理结构。内容只在当前浏览器中处理。" />
     <div className="community-actions" role="group" aria-label="输出选项">
       <button type="button" aria-pressed={mode === 'pretty'} onClick={() => setMode('pretty')}>格式化</button>
       <button type="button" aria-pressed={mode === 'compact'} onClick={() => setMode('compact')}>压缩</button>

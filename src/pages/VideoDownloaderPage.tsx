@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { api, ApiError, type VideoEpisode } from '../lib/api'
 import './community-tools.css'
+import { PageMasthead } from '../components/PageMasthead'
 
 /** Resolves a video link and prepares an MP4 for browser download. */
 export default function VideoDownloaderPage() {
@@ -72,11 +73,7 @@ export default function VideoDownloaderPage() {
   return (
     <div className="community-tool">
       <Link className="community-back" to="/">← 返回应用库</Link>
-      <header className="community-header">
-        <span className="section-kicker">VIDEO TOOL</span>
-        <h1>视频下载助手</h1>
-        <p>支持公开的 MP4 和 M3U8 视频直链，不限站点。也可尝试解析优酷单视频页面。</p>
-      </header>
+      <PageMasthead toolId="video-downloader" label="视频工具" title="视频下载助手" description="支持公开的 MP4 和 M3U8 视频直链，不限站点。也可尝试解析优酷单视频页面。" />
       <form className="community-panel community-form" onSubmit={resolve}>
         <label htmlFor="video-url">视频链接</label>
         <input id="video-url" type="url" value={url} placeholder="https://example.com/video.mp4" required maxLength={4096}

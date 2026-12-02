@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { CloudRain, Flame, Music2, Pause, Play, Volume2, Waves, Wind } from 'lucide-react'
 import { createAtmosphereEngine, soundIds, type AtmosphereEngine, type SoundId, type SoundLevels } from '../features/atmosphere/sound'
 import './atmosphere.css'
+import { PageMasthead } from '../components/PageMasthead'
+import { Illustration } from '../components/Illustration'
 
 const presets: { name: string; description: string; levels: SoundLevels }[] = [
   { name: '雨夜巡航', description: '雨声作底，伴一点轻风。', levels: { rain: 0.65, wind: 0.25, fire: 0, noise: 0 } },
@@ -86,10 +88,8 @@ export default function AtmospherePage() {
   return (
     <div className="atmosphere-page">
       <Link to="/" className="atmosphere-back">← 返回应用库</Link>
-      <header className="atmosphere-hero">
-        <span className="atmosphere-kicker">让旅途有自己的声音</span>
-        <h1>车内氛围生成器</h1>
-        <p>选一个心情，或自己调出喜欢的雨声、微风与篝火。所有声音都在浏览器里生成。</p>
+      <PageMasthead toolId="atmosphere" label="声音工作室" title="车内氛围生成器" description="选一个心情，或自己调出喜欢的雨声、微风与篝火。所有声音都在浏览器里生成。" />
+      <section className="atmosphere-hero" aria-label="氛围音播放器">
         <div className="atmosphere-player">
           <button className="atmosphere-play" type="button" onClick={playing ? stop : start} disabled={starting} aria-label={playing ? '停止氛围音和背景音乐' : '播放氛围音'}>
             {playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}
@@ -98,12 +98,12 @@ export default function AtmospherePage() {
           <span className={`atmosphere-indicator${playing ? ' is-playing' : ''}`} aria-hidden="true"><i /><i /><i /><i /></span>
         </div>
         {error && <p className="atmosphere-error" role="alert">{error}</p>}
-      </header>
+      </section>
 
       <section className="atmosphere-section" aria-labelledby="atmosphere-scenes">
         <div className="atmosphere-heading"><h2 id="atmosphere-scenes">挑选一个场景</h2><span>也可以从零开始调节</span></div>
         <div className="atmosphere-presets">
-          {presets.map((preset, index) => <button type="button" key={preset.name} className={`atmosphere-preset${activePreset === preset.name ? ' active' : ''}`} aria-pressed={activePreset === preset.name} onClick={() => choosePreset(preset)}><span className="atmosphere-preset-symbol" aria-hidden="true">{['☂', '✳', '◌'][index]}</span><strong>{preset.name}</strong><small>{preset.description}</small></button>)}
+          {presets.map((preset, index) => <button type="button" key={preset.name} className={`atmosphere-preset${activePreset === preset.name ? ' active' : ''}`} aria-pressed={activePreset === preset.name} onClick={() => choosePreset(preset)}><Illustration id={(['rain', 'sunrise', 'clouds'] as const)[index]} className="atmosphere-preset-art" /><strong>{preset.name}</strong><small>{preset.description}</small></button>)}
         </div>
       </section>
 

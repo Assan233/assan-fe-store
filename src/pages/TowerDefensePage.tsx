@@ -5,6 +5,7 @@ import { buildTower, columns, enemySpecs, newGame, onPath, rows, sellTower, stag
 import { enemyKinds, towerKinds } from '../features/tower-defense/assets'
 import { EnemySprite, TowerSprite } from '../features/tower-defense/sprites'
 import './tower-defense.css'
+import { PageMasthead } from '../components/PageMasthead'
 
 /** Interactive, self-contained tower-defense game; the simulation pauses when this page unmounts. */
 export default function TowerDefensePage() {
@@ -110,10 +111,9 @@ export default function TowerDefensePage() {
   return (
     <main className="td-page" ref={page}>
       <Link className="td-back" to="/">← 返回应用库</Link>
-      <header className="td-header">
-        <div><span className="td-eyebrow">策略游戏 · {stages[game.stage].name}</span><h1>荒漠塔防<span aria-hidden="true"> ✦</span></h1><p>选择地图，沿蜿蜒沙路布置防线。组合六种防御塔，守住 {stages[game.stage].waves} 波进攻。</p></div>
+      <PageMasthead toolId="tower-defense" label={`策略游戏 · ${stages[game.stage].name}`} title="荒漠塔防" description={`选择地图，沿蜿蜒沙路布置防线。组合六种防御塔，守住 ${stages[game.stage].waves} 波进攻。`}>
         <div className="td-header-actions"><button type="button" className="td-reset" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? '退出全屏游戏' : '全屏游戏'}>{fullscreen ? <Minimize2 size={17} aria-hidden="true" /> : <Maximize2 size={17} aria-hidden="true" />} {fullscreen ? '退出全屏' : '全屏游戏'}</button><button type="button" className="td-reset" onClick={() => restart()}><RotateCcw size={17} aria-hidden="true" /> 重新开始</button></div>
-      </header>
+      </PageMasthead>
 
       <section className="td-stage-select" aria-label="选择游戏关卡与地图">
         <h2>选择关卡 <small>切换关卡将重新布置防线</small></h2>

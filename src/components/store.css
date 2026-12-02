@@ -1,0 +1,132 @@
+.store-shell {
+  --store-frame: #87efa9;
+  --store-paper: #fff;
+  --store-surface: #f1f1ef;
+  --store-ink: #171915;
+  --store-muted: #535650;
+  --store-line: #e2e4de;
+  --store-gutter: clamp(20px, 5vw, 76px);
+  display: flex;
+  flex-direction: column;
+  width: min(1512px, calc(100% - 48px));
+  min-height: calc(100dvh - 48px);
+  margin: 24px auto;
+  padding: 0 14px;
+  background: var(--store-frame);
+  color: var(--store-ink);
+  border-radius: 30px;
+}
+
+.store-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  min-height: 76px;
+  padding: 10px clamp(12px, 3.5vw, 48px);
+  color: #171915;
+  font-weight: 650;
+}
+.store-brand, .store-session, .store-nav, .store-signout { display: flex; align-items: center; }
+.store-brand { justify-self: start; gap: 8px; font-size: 1.05rem; white-space: nowrap; }
+.store-brand small { font-size: .77rem; font-weight: 650; }
+.store-nav { gap: clamp(12px, 2.3vw, 34px); font-size: .92rem; white-space: nowrap; }
+.store-nav a { padding-block: 10px; }
+.store-nav a:hover, .store-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
+.store-session { justify-content: flex-end; min-width: 0; gap: 12px; font-size: .85rem; }
+.store-session > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.store-signout, .store-primary { justify-content: center; gap: 8px; background: #171915; color: #fff; border-radius: 999px; white-space: nowrap; }
+.store-signout { min-height: 42px; padding: 0 15px; cursor: pointer; }
+.store-signout:hover, .store-primary:hover { background: #383b34; }
+.store-main { flex: 1; min-width: 0; padding: 40px var(--store-gutter); border-radius: 24px; background: var(--store-paper); }
+.store-footer { display: flex; justify-content: space-between; gap: 12px; padding: 12px var(--store-gutter) 14px; color: #243329; font-size: .77rem; font-weight: 650; }
+
+.store-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 64px); padding: clamp(8px, 3.5vw, 48px) 0 clamp(32px, 5vw, 72px); }
+.store-kicker { margin: 0; font-weight: 700; font-size: .8rem; line-height: 1.5; }
+.store-kicker em { text-decoration: underline; text-underline-offset: 3px; }
+.store-hero h1 { margin: .28em 0; font-size: clamp(2.4rem, 5.5vw, 5.15rem); font-weight: 850; line-height: 1.13; }
+.store-hero h1 span { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .13em; }
+.store-intro { margin: 24px 0; font: 500 clamp(.97rem, 1.55vw, 1.25rem)/1.75 Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif; color: var(--store-muted); }
+.store-primary { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; font-size: .9rem; font-weight: 700; }
+.store-hero-art { display: block; width: 100%; max-width: 510px; height: auto; justify-self: end; }
+
+.store-catalog { border-top: 1px solid var(--store-line); padding-top: 30px; scroll-margin-top: 16px; }
+.catalog-heading, .store-catalog-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.catalog-heading h2 { display: flex; align-items: center; gap: 12px; margin: 3px 0 0; font-size: clamp(1.7rem, 3vw, 2.65rem); font-weight: 850; line-height: 1.2; }
+.catalog-heading h2 span { padding: 4px 9px; border: 1px solid var(--store-line); border-radius: 999px; color: var(--store-muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.catalog-search { display: flex; align-items: center; gap: 10px; width: min(100%, 285px); min-height: 46px; padding: 0 14px; border: 1px solid var(--store-line); border-radius: 999px; color: var(--store-muted); }
+.catalog-search svg { flex-shrink: 0; }
+.catalog-search input { width: 100%; min-width: 0; padding-block: 8px; outline: none; color: var(--store-ink); }
+.catalog-search input::placeholder { color: var(--store-muted); }
+.catalog-search:focus-within { outline: 2px solid #5175e4; outline-offset: 2px; }
+.catalog-search input:focus-visible { outline: none; }
+.store-catalog-controls { flex-wrap: wrap; margin: 20px 0 15px; }
+.catalog-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.catalog-tabs button, .catalog-empty button { min-height: 40px; padding: 0 13px; border: 1px solid var(--store-line); border-radius: 999px; cursor: pointer; font-size: .86rem; }
+.catalog-tabs button:hover, .catalog-empty button:hover { background: var(--store-surface); }
+.catalog-tabs button[aria-pressed="true"] { border-color: var(--store-ink); background: var(--store-ink); color: var(--store-paper); }
+.catalog-count { color: var(--store-muted); font-size: .85rem; }
+
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 252px), 1fr)); gap: clamp(12px, 1.65vw, 24px); padding: clamp(12px, 1.9vw, 26px); background: var(--store-surface); border-radius: 28px; }
+.catalog-card {
+  --card-art: #425cca;
+  --card-icon: #543bb2;
+  --card-icon-bg: #e9e5fd;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 264px;
+  padding: 22px;
+  overflow: hidden;
+  background: var(--store-paper);
+  border-radius: 29px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.catalog-card--mint { --card-art: #149358; --card-icon: #08794b; --card-icon-bg: #d9f6e6; }
+.catalog-card--amber { --card-art: #d79b00; --card-icon: #8a5600; --card-icon-bg: #fcf0c8; }
+@media (hover: hover) {
+  .catalog-card--linked:hover { transform: translateY(-3px); box-shadow: 0 14px 24px rgb(0 0 0 / 12%); }
+}
+.catalog-card--linked:focus-within { box-shadow: 0 0 0 2px #5175e4; }
+.catalog-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.catalog-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; color: var(--card-icon); background: var(--card-icon-bg); }
+.catalog-status { padding: 3px 10px; border-radius: 999px; background: var(--store-surface); color: var(--store-muted); font-size: .72rem; font-weight: 750; white-space: nowrap; }
+.catalog-status--ready { background: #087d45; color: #fff; }
+.catalog-card-copy > span { color: var(--store-muted); font-size: .82rem; }
+.catalog-card h3 { margin: 3px 0 8px; font: 800 clamp(1.42rem, 2vw, 1.9rem)/1.2 Georgia, "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif; overflow-wrap: anywhere; }
+.catalog-card p { margin: 0; color: var(--store-muted); font-size: .86rem; line-height: 1.6; overflow-wrap: anywhere; }
+.catalog-card-action { display: flex; align-items: center; margin-top: auto; min-height: 44px; color: var(--store-muted); font-size: .8rem; }
+.catalog-open { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: #1764d9; color: #fff; }
+.catalog-open:hover { background: #124ea9; }
+.catalog-open::after { position: absolute; inset: 0; content: ""; }
+.catalog-card-art { position: absolute; z-index: -1; bottom: -1px; right: -1px; width: min(45%, 132px); height: auto; pointer-events: none; }
+.catalog-empty { display: grid; justify-items: center; gap: 8px; padding: 36px 12px; border-radius: 24px; background: var(--store-surface); text-align: center; }
+.catalog-empty p, .store-catalog-footnote { margin: 0; color: var(--store-muted); font-size: .85rem; }
+.store-catalog-footnote { margin-top: 20px; }
+.store-catalog-footnote span { color: #087d45; }
+
+@media (max-width: 760px) {
+  .store-shell { --store-frame: #f8ee78; --store-gutter: 18px; width: calc(100% - 16px); min-height: calc(100dvh - 16px); padding-inline: 8px; margin-block: 8px; border-radius: 24px; }
+  .store-header { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 6px 8px; }
+  .store-nav { grid-row: 2; grid-column: 1 / -1; justify-content: center; }
+  .store-session { max-width: 40vw; }
+  .store-signout { width: 42px; padding: 0; }
+  .store-signout span { display: none; }
+  .store-main { padding-block: 24px; border-radius: 19px; }
+  .store-hero { grid-template-columns: 1fr; gap: 15px; text-align: center; }
+  .store-hero h1 { font-size: clamp(2rem, 7vw, 3.1rem); }
+  .store-hero-art { justify-self: center; max-width: 320px; }
+}
+@media (max-width: 500px) {
+  .catalog-heading { align-items: stretch; flex-direction: column; }
+  .catalog-search { width: 100%; }
+  .catalog-search input { font-size: 1rem; }
+  .catalog-card { min-height: 240px; padding: 18px; border-radius: 23px; }
+  .store-footer { padding-inline-end: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-card { transition: none; }
+  .catalog-card--linked:hover { transform: none; }
+}

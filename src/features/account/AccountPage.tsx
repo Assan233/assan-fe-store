@@ -3,6 +3,7 @@ import { KeyRound, ShieldCheck } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { ApiError } from '../../lib/api'
 import { useAuth } from '../../app/useAuth'
+import { PageMasthead } from '../../components/PageMasthead'
 
 export function AccountPage() {
   const { user, changePassword } = useAuth()
@@ -31,9 +32,7 @@ export function AccountPage() {
 
   return (
     <section className="account-page" aria-labelledby="account-title">
-      <div className="section-kicker">YOUR ACCOUNT</div>
-      <h1 id="account-title">账户设置</h1>
-      <p className="account-lead">管理你的登录信息与账户安全。</p>
+      <PageMasthead illustration="key" titleId="account-title" label="我的空间" title="账户设置" description="管理你的登录信息与账户安全。" />
       <div className="account-card account-identity"><div className="account-icon"><ShieldCheck size={21} /></div><div><span>当前账户</span><strong>{user?.username}</strong></div><span className="identity-status"><i />已验证</span></div>
       <div className="account-card password-card"><div className="account-card-heading"><div className="account-icon"><KeyRound size={20} /></div><div><h2>修改密码</h2><p>修改后需要使用新密码重新登录。</p></div></div>
         <form onSubmit={handleSubmit} className="settings-form">

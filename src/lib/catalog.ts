@@ -1,3 +1,5 @@
+import type { IllustrationId } from '../assets/illustrations'
+
 export type ToolCategory = '效率' | '文本' | '开发' | '音频' | '游戏'
 export type Tool = {
   id: string
@@ -6,6 +8,7 @@ export type Tool = {
   category: ToolCategory
   icon: string
   accent: 'violet' | 'mint' | 'amber'
+  illustration?: IllustrationId
   keywords: string[]
   path?: string
   adminOnly?: boolean
@@ -14,6 +17,7 @@ export type Tool = {
 export const tools: Tool[] = [
   {
     id: 'video-downloader',
+    illustration: 'download',
     name: '视频下载助手',
     description: '下载公开的 MP4 或 M3U8 视频直链，统一生成 MP4。',
     category: '效率',
@@ -24,6 +28,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'tower-defense',
+    illustration: 'desert',
     name: '荒漠塔防',
     description: '在荒原布置四种防御塔，守住八波魔物进攻。',
     category: '游戏',
@@ -34,6 +39,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'atmosphere',
+    illustration: 'rain',
     name: '车内氛围生成器',
     description: '混合雨声、微风与篝火，给旅途配上自己的声音。',
     category: '音频',
@@ -44,6 +50,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'music',
+    illustration: 'vinyl',
     name: '飞牛音乐',
     description: '在应用库内全屏播放你的飞牛音乐。',
     category: '音频',
@@ -54,6 +61,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'm4a-to-flac',
+    illustration: 'waveform',
     name: 'M4A 转 FLAC',
     description: '浏览器本地转换音频，文件无需上传。',
     category: '音频',
@@ -64,6 +72,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'video-to-mp3',
+    illustration: 'film',
     name: '视频转 MP3',
     description: '从 MKV 或 MP4 提取音轨，支持浏览器转换和 NAS 保存。',
     category: '音频',
@@ -74,6 +83,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'audio-rename',
+    illustration: 'label',
     name: '按文件名设置歌曲标题',
     description: '将 NAS 音频的文件名写入内嵌歌曲标题。',
     category: '音频',
@@ -85,6 +95,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'json-beautifier',
+    illustration: 'brackets',
     name: 'JSON 格式化',
     description: '整理缩进、快速阅读 JSON 数据结构。',
     category: '开发',
@@ -95,6 +106,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'timestamp',
+    illustration: 'clock',
     name: '时间戳转换',
     description: '在 Unix 时间戳与常用日期格式间转换。',
     category: '效率',
@@ -105,6 +117,7 @@ export const tools: Tool[] = [
   },
   {
     id: 'text-diff',
+    illustration: 'compare',
     name: '文本比较',
     description: '并排查看两段文本之间的差异。',
     category: '文本',

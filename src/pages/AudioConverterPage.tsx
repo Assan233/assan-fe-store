@@ -5,6 +5,7 @@ import { convertToFlac, convertToMp3, validateAudio, validateVideo } from '../fe
 import { archiveAudio } from '../features/audio/archive'
 import { NasMediaForm } from '../features/nas/NasMediaForm'
 import './audio-converter.css'
+import { PageMasthead } from '../components/PageMasthead'
 
 type AudioItem = {
   file: File
@@ -114,9 +115,7 @@ export default function AudioConverterPage({ video = false, allowNas = false }: 
   return (
     <section className="audio-converter" aria-labelledby="audio-title">
       <Link to="/" className="hero-link">← 返回应用库</Link>
-      <div className="section-kicker">{video ? 'VIDEO TOOL' : 'LOCAL AUDIO TOOL'}</div>
-      <h1 id="audio-title">{title}</h1>
-      <p>{video ? '在浏览器中从 MKV 或 MP4 视频提取音频并转为 MP3，文件不会上传到服务器。' : '在浏览器中转换音频，文件不会上传到服务器。'}</p>
+      <PageMasthead toolId={video ? 'video-to-mp3' : 'm4a-to-flac'} titleId="audio-title" label={video ? '视频工具' : '本地音频工具'} title={title} description={video ? '在浏览器中从 MKV 或 MP4 视频提取音频并转为 MP3，文件不会上传到服务器。' : '在浏览器中转换音频，文件不会上传到服务器。'} />
       {video && allowNas && <details className="nas-workspace">
         <summary className="nas-workspace-heading">
           <span className="nas-icon-chip"><HardDrive size={22} aria-hidden="true" /></span>

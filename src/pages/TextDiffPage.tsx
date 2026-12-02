@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { compareLines } from '../lib/communityTools'
 import './community-tools.css'
+import { PageMasthead } from '../components/PageMasthead'
 
 /** Compares two texts line by line and displays an aligned, accessible diff. */
 export default function TextDiffPage() {
@@ -12,7 +13,7 @@ export default function TextDiffPage() {
 
   return <div className="community-tool">
     <Link className="community-back" to="/">← 返回应用库</Link>
-    <header className="community-header"><span className="section-kicker">TEXT TOOL</span><h1>文本比较</h1><p>并排粘贴两段文字，按行查看新增、删除和修改的内容。</p></header>
+    <PageMasthead toolId="text-diff" label="文本工具" title="文本比较" description="并排粘贴两段文字，按行查看新增、删除和修改的内容。" />
     <div className="community-columns">
       <section className="community-panel"><label htmlFor="diff-left">原始文本</label><textarea id="diff-left" value={left} onChange={(event) => setLeft(event.currentTarget.value)} placeholder="粘贴原始文本" spellCheck={false} /></section>
       <section className="community-panel"><label htmlFor="diff-right">新文本</label><textarea id="diff-right" value={right} onChange={(event) => setRight(event.currentTarget.value)} placeholder="粘贴修改后的文本" spellCheck={false} /></section>

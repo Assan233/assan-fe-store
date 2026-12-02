@@ -1,0 +1,91 @@
+.page-masthead {
+  position: relative; isolation: isolate; display: flex; min-height: 192px; align-items: center; overflow: hidden;
+  padding: clamp(20px, 3vw, 38px); margin: 0 0 22px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--paper); color: var(--ink); box-shadow: var(--shadow);
+}
+.page-masthead > div { min-width: 0; max-width: 75%; }
+.page-kicker, .secure-indicator, .identity-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--green-wash); color: var(--green); font-size: .76rem; font-weight: 750; }
+.page-masthead h1 { margin: 12px 0 9px; color: var(--ink); font: 800 clamp(1.75rem, 4vw, 3.3rem)/1.12 var(--display); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.page-masthead p { max-width: 57ch; margin: 0; color: var(--muted); font-size: .94rem; }
+.page-masthead-art { position: absolute; z-index: -1; right: -1px; bottom: -1px; width: min(25%, 225px); pointer-events: none; }
+.community-back, .atmosphere-back, .td-back { display: inline-flex; margin-bottom: 14px; padding: 0; color: var(--blue); font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.auth-page, .music-page { width: min(1440px, calc(100% - 28px)); margin: 14px auto; padding: clamp(10px, 2vw, 24px); border-radius: 32px; background: var(--frame); }
+.auth-brand, .music-brand { display: inline-flex; align-items: center; gap: 10px; color: #131610; font-weight: 800; text-decoration: none; }
+.auth-brand i { font-style: normal; font-weight: 550; }
+.auth-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, .78fr); align-items: center; gap: clamp(24px, 6vw, 94px); min-height: calc(100dvh - 144px); margin-top: 14px; padding: clamp(22px, 5vw, 72px); border-radius: var(--radius); background: var(--paper); }
+.auth-intro-kicker { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-size: .77rem; font-weight: 800; letter-spacing: .08em; }
+.auth-intro h1 { margin: 20px 0; font-size: clamp(2rem, 4.6vw, 4.7rem); font-weight: 850; line-height: 1.15; letter-spacing: -.06em; }
+.auth-intro h1 span { text-decoration: underline; text-underline-offset: .14em; text-decoration-thickness: .055em; }
+.auth-intro p, .auth-quote { color: var(--muted); font: 1rem/1.55 var(--display); }
+.auth-art { width: min(100%, 250px); margin: 10px 0; }
+.auth-panel, .account-card { min-width: 0; padding: clamp(16px, 3vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+.auth-panel-top, .account-identity, .account-card-heading { display: flex; align-items: center; gap: 12px; }
+.auth-panel-top { justify-content: space-between; }
+.auth-step, .auth-footer { color: var(--muted); font-size: .74rem; font-weight: 750; letter-spacing: .08em; }
+.secure-indicator > span, .identity-status > i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.auth-form-heading { margin: 20px 0; }
+.auth-form-heading > span, .account-identity > div:nth-child(2) > span { color: var(--muted); font-size: .82rem; }
+.auth-form-heading h2, .account-card-heading h2 { margin: 4px 0 6px; font: 800 clamp(1.35rem, 3vw, 2.1rem)/1.15 var(--display); }
+.auth-form-heading p, .auth-form p, .auth-privacy, .account-card-heading p, .account-security-note { margin: 0; color: var(--muted); font-size: .87rem; }
+.auth-form, .settings-form, .music-settings form { display: grid; gap: 9px; }
+.auth-form label, .settings-form label, .music-settings label { font-size: .92rem; font-weight: 700; }
+.auth-form :is(input, .password-field), .settings-form input { margin-bottom: 5px; }
+.auth-form input, .settings-form input, .music-settings input { width: 100%; min-width: 0; min-height: 46px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); color: var(--ink); }
+.password-field { position: relative; }
+.password-field input { padding-right: 52px; margin: 0; }
+.password-toggle { position: absolute; inset: 0 0 0 auto; display: grid; width: 46px; place-items: center; color: var(--muted); cursor: pointer; }
+.submit-button, .loading-screen button, .music-cta { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 750; cursor: pointer; }
+.submit-button { margin-top: 5px; }
+.submit-button:hover, .music-cta:hover { opacity: .86; }
+.submit-button:disabled { opacity: .55; cursor: wait; }
+.form-error, .form-success { padding: 10px 13px; border-radius: 12px; overflow-wrap: anywhere; font-size: .87rem; }
+.form-error { background: #ffe6e5; color: #8e262a; }
+.form-success { background: var(--green-wash); color: var(--green); }
+.auth-privacy { margin-top: 16px; }
+.auth-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 10px; color: #26322a; }
+.loading-screen { display: grid; min-height: 100dvh; place-content: center; justify-items: center; gap: 14px; padding: 24px; background: var(--canvas); text-align: center; }
+.account-page { max-width: 920px; margin-inline: auto; }
+.account-card + .account-card { margin-top: 14px; }
+.account-icon { display: grid; width: 45px; height: 45px; flex: none; place-items: center; border-radius: 50%; background: var(--green-wash); color: var(--green); }
+.account-identity > div:nth-child(2) { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.identity-status { flex: none; margin-left: auto; }
+.account-card-heading { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.settings-submit { justify-self: start; }
+.account-security-note { display: flex; align-items: center; gap: 7px; margin-top: 16px; }
+.account-security-note svg { flex: none; }
+
+.music-page { position: relative; display: flex; width: 100%; height: 100dvh; min-height: 260px; flex-direction: column; gap: 8px; overflow: hidden; margin: 0; padding: 8px; border-radius: 0; }
+.music-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
+.music-toolbar button { min-height: 44px; padding: 7px 16px; border-radius: 999px; background: #171916; color: white; font-weight: 700; cursor: pointer; }
+.music-player, .music-stage { display: block; width: 100%; min-height: 0; flex: 1; border: 0; border-radius: var(--radius); background: var(--canvas); }
+.music-stage { display: grid; overflow: auto; place-items: center; padding: 12px; }
+.music-message { width: min(100%, 480px); padding: clamp(18px, 4vw, 38px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+.music-message h2 { margin: 8px 0; font: 800 2rem/1.15 var(--display); }
+.music-message img { width: 126px; margin-left: auto; }
+.music-message p { margin-bottom: 15px; color: var(--muted); }
+.music-settings { position: absolute; z-index: 3; top: 58px; right: 12px; width: min(440px, calc(100% - 24px)); max-height: calc(100% - 70px); overflow: auto; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: 0 16px 40px #0004; }
+.music-settings-header, .music-settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.music-settings-header { justify-content: space-between; margin-bottom: 15px; }
+.music-settings-header h2 { margin: 0; font: 750 1.35rem var(--display); }
+.music-settings label { display: grid; gap: 5px; }
+.music-settings button:not(.music-cta) { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.music-settings button:disabled { opacity: .55; }
+.music-settings p { margin: 13px 0 0; color: var(--muted); font-size: .84rem; }
+.music-error { position: absolute; z-index: 4; bottom: 16px; left: 12px; max-width: calc(100% - 24px); }
+
+@media (max-width: 760px) {
+  .auth-layout { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .auth-intro h1 { margin: 11px 0; }
+  .auth-art { width: 112px; float: right; margin: 0 0 0 8px; }
+  .auth-quote { display: none; }
+}
+@media (max-width: 480px) {
+  .page-masthead { min-height: 150px; padding: 16px 16px 37px; }
+  .page-masthead > div { max-width: 100%; }
+  .page-masthead-art { width: 72px; }
+  .auth-page { width: calc(100% - 16px); margin: 8px auto; }
+  .auth-layout { padding: 12px; }
+  .auth-intro { padding: 8px; }
+  .account-identity { flex-wrap: wrap; }
+}
