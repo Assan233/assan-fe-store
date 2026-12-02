@@ -2,6 +2,10 @@
  * 上游当前强制 dark 属性，因此在根节点和 body 上定义浅色变量，而不修改其主题状态。
  * !important 用于抵御按需加载的上游主题样式。 */
 :root, body {
+  /* Gradients are separate from Semi color tokens, which also feed background-color. */
+  --assan-music-canvas: radial-gradient(ellipse at 0% 0%, #d9f3e7 0%, transparent 55%), radial-gradient(ellipse at 100% 25%, #e0f2f1 0%, transparent 50%), radial-gradient(ellipse at 65% 100%, #faf4d8 0%, transparent 55%), linear-gradient(135deg, #f4faf6, #f5f8f4);
+  --assan-music-panel: linear-gradient(135deg, #fcfefa, #eef8f3 65%, #f8f7e9);
+  --assan-music-floating: linear-gradient(145deg, #fff, #f4faf6 75%, #faf8ed);
   color-scheme: light !important;
   --semi-color-bg-0: #f2f3f0 !important;
   --semi-color-bg-1: #fff !important;
@@ -68,33 +72,38 @@
 }
 
 html, body, :root[data-boot-background] body, .boot-loading {
-  background: #f2f3f0 !important;
+  background: var(--assan-music-canvas) !important;
   color: #18211c;
   font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 .music-app-layout {
-  --music-layout-background: linear-gradient(#f2f3f0, #f2f3f0) !important;
-  --music-settings-background: linear-gradient(#fff, #f7f8f4) !important;
-  --music-layout-overlay: linear-gradient(#ffffffb3, #f2f3f0) !important;
-  --music-recent-background: linear-gradient(135deg, #167247, #225a3a) !important;
-  --music-likes-background: linear-gradient(135deg, #925825, #704319) !important;
+  --music-layout-background: var(--assan-music-canvas) !important;
+  --music-settings-background: var(--assan-music-panel) !important;
+  --music-layout-overlay: linear-gradient(#f4faf640, #f4faf6e6) !important;
+  --music-recent-background: linear-gradient(135deg, #216d60, #286777 65%, #395e6a) !important;
+  --music-likes-background: linear-gradient(135deg, #83613d, #786345 55%, #526447) !important;
   --music-queue-backdrop-filter: none !important;
 }
 [data-liquid-glass="sidebar"] {
-  background: #87efa9 !important;
-  border-color: #74d993 !important;
+  background: linear-gradient(155deg, #d0f4de, #c5ebe5 65%, #edf2cd) !important;
+  border-color: #c0dfd1 !important;
   border-radius: 24px !important;
 }
 [data-liquid-glass="sidebar"]::before { background: none !important; }
 [data-liquid-glass="player"], [data-liquid-glass="controls"],
 [data-liquid-glass="search"] {
-  background: #fff !important;
+  background: var(--assan-music-panel) !important;
   border: 1px solid #dce3d9 !important;
   border-radius: 24px !important;
   box-shadow: 0 8px 24px #18211c0a !important;
   backdrop-filter: none !important;
 }
 .semi-card { border-radius: 24px !important; border-color: #e1e7de !important; }
+.semi-card { background: var(--assan-music-floating) !important; }
+.semi-modal-content, .semi-sidesheet-inner,
+.semi-dropdown-menu, .semi-popover-wrapper {
+  background: var(--assan-music-floating) !important;
+}
 .semi-modal-content, .semi-sidesheet-inner { border-radius: 24px !important; }
 .semi-dropdown-menu, .semi-popover-wrapper { border-radius: 16px !important; }
 .semi-input-wrapper, .semi-select { border-radius: 14px !important; }
@@ -106,12 +115,12 @@ html, body, :root[data-boot-background] body, .boot-loading {
 .semi-button:disabled { opacity: .5; }
 .semi-table-row:hover > .semi-table-row-cell { background: #f0f8eb !important; }
 .music-player-now-playing-ambient-base {
-  background: linear-gradient(135deg, #e5f7e9, #fffbea) !important;
+  background: var(--assan-music-canvas) !important;
   opacity: 1 !important;
 }
 .music-player-now-playing-drift-orb { opacity: .08 !important; }
 @media (max-width: 760px) {
-  [data-liquid-glass="sidebar"] { background: #f8ee78 !important; border-color: #e5da63 !important; }
+  [data-liquid-glass="sidebar"] { background: linear-gradient(145deg, #f7f2c7, #e9f4d6 55%, #d6eee4) !important; border-color: #dfe5bd !important; }
 }
 
 /* 触控面板沿用播放器的交互尺寸，仅统一视觉。 */
@@ -365,6 +374,15 @@ body {
 :focus-visible {
   outline: 3px solid #287bea;
   outline-offset: 3px;
+}
+
+/* A quiet mint canvas keeps the glass controls and cover art in the foreground. */
+[data-now-playing-presentation="player"] {
+  --assan-player-canvas: var(--assan-music-canvas);
+  background: var(--assan-player-canvas) !important;
+}
+[data-now-playing-presentation="player"] > .absolute.inset-0.flex {
+  background: var(--assan-player-canvas) !important;
 }
 
 /* 车机横屏：对播放器文字和已知控制栏做适度放大，不对整块工具栏缩放，避免遮挡。 */
