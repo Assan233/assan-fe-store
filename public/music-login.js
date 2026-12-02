@@ -1,5 +1,25 @@
 // Runs in the proxied player document so credentials never enter the iframe URL.
 {
+  // Wait through login and track restoration, then use the player's own entry.
+  // Disconnect after opening so manually closing the panel remains possible.
+  let opened = false
+  const openPlayer = () => {
+    if (opened || location.pathname.startsWith('/music/login')) return
+    if (document.querySelector('[data-now-playing-shell="true"]')) {
+      opened = true
+      playerObserver.disconnect()
+      return
+    }
+    const entry = document.querySelector('button.music-player-cover-action:not(:disabled)')
+    if (!entry) return
+    opened = true
+    playerObserver.disconnect()
+    entry.click()
+  }
+  const playerObserver = new MutationObserver(openPlayer)
+  playerObserver.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] })
+  openPlayer()
+  window.addEventListener('pagehide', () => playerObserver.disconnect(), { once: true })
   let started = false
   const tryLogin = async () => {
     if (started || location.pathname !== '/music/login') return

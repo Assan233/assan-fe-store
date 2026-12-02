@@ -99,7 +99,7 @@ it('仅在移动播放器页面提供手势区，并把滑动、双击、键盘�
   const zone = window.document.querySelector('.assan-gesture-zone')!
   expect(zone).not.toBeNull()
   expect(zone.getAttribute('aria-label')).toContain('上划上一首')
-  expect(zone.querySelector('.assan-gesture-disc-symbol')?.textContent).toBe('♫')
+  expect(zone.querySelector('.assan-gesture-disc-label')?.textContent).toBe('播放 / 暂停')
   expect(zone.querySelectorAll('.assan-gesture-item')).toHaveLength(4)
 
   const point = (x: number, y: number) => ({ identifier: 1, clientX: x, clientY: y })
@@ -113,16 +113,16 @@ it('仅在移动播放器页面提供手势区，并把滑动、双击、键盘�
   move('touchstart', 40, 120)
   move('touchmove', 40, 80)
   expect(zone.querySelector('[data-action="previous"]')?.classList.contains('assan-gesture-item-preview')).toBe(true)
-  expect(zone.querySelector('.assan-gesture-disc-label')?.textContent).toBe('播放')
+  expect(zone.querySelector('.assan-gesture-disc-label')?.textContent).toBe('播放 / 暂停')
   expect(zone.classList.contains('assan-gesture-dragging')).toBe(false)
   expect((zone as HTMLElement).style.getPropertyValue('--drag-y')).toBe('')
   move('touchmove', 80, 80)
   expect(zone.querySelector('.assan-gesture-item-preview')).toBeNull()
-  expect(zone.querySelector('.assan-gesture-disc-symbol')?.textContent).toBe('♫')
+  expect(zone.querySelector('.assan-gesture-disc-label')?.textContent).toBe('播放 / 暂停')
   zone.dispatchEvent(Object.assign(new window.Event('touchend', { bubbles: true, cancelable: true }), { touches: [], changedTouches: [point(45, 40)] }))
   expect(zone.classList.contains('assan-gesture-triggered')).toBe(false)
   expect(zone.querySelector('.assan-gesture-item-preview')).toBeNull()
-  expect(zone.querySelector('.assan-gesture-disc-label')?.textContent).toBe('播放')
+  expect(zone.querySelector('.assan-gesture-disc-label')?.textContent).toBe('播放 / 暂停')
   expect(window.document.querySelector('.assan-toast-copy')?.textContent).toBe('本地操作上一首')
   touch(zone, 40, 40, 45, 120)
   expect(zone.hasAttribute('data-feedback')).toBe(false)
@@ -206,7 +206,7 @@ it('左划显示居中倒计时和左侧大按钮，取消后不删除，再操�
   expect(document.querySelector('.assan-remote-toast')?.getAttribute('data-action')).toBe('delete')
   expect(zone.hasAttribute('data-feedback')).toBe(false)
   expect(zone.querySelector('.assan-gesture-item-active')).toBeNull()
-  expect(zone.querySelector('.assan-gesture-disc-symbol')?.textContent).toBe('♫')
+  expect(zone.querySelector('.assan-gesture-disc-label')?.textContent).toBe('播放 / 暂停')
   expect(calls.map(({ url }) => url)).toEqual([
     '/music/api/v1/play-history/list?page=1&size=1',
     '/music/api/v1/play-history/list?page=1&size=1',
